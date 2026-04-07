@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - CamEdu Tech Hub</title>
+    <style>
+        /* General Styles */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, green 33%, red 33%, red 66%, yellow 66%);
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255,255,255,0.95);
+            display: flex;
+            justify-content: center;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav li a {
+            font-weight: bold;
+            padding: 5px 10px;
+            transition: 0.3s;
+        }
+
+        nav li a:hover {
+            background: green;
+            color: white;
+            border-radius: 5px;
+        }
+
+        /* About Section */
+        .about-container {
+            background: rgba(255,255,255,0.9);
+            margin: 30px auto;
+            padding: 30px 20px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .logo img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #000;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* Responsive */
+        @media screen and (max-width: 600px) {
+            .logo img {
+                width: 80px;
+                height: 80px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+
+            nav ul {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Menu -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="Student Projects.html">Student Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- About Section -->
+    <div class="about-container">
+        <div class="logo">
+            <img src="logo.png" alt="CamEdu Tech Hub Logo">
+        </div>
+        <h1>About CamEdu Tech Hub</h1>
+        <h2>Empowering Cameroon’s Future in Tech</h2>
+
+        <p><strong>Founded by:</strong> Peres CEO, a 15-year-old student and CEO of CamEdu Tech Hub.</p>
+
+        <p><strong>Who we are:</strong> We are a tech education hub focused on empowering Cameroonians with modern technology skills.</p>
+
+        <p><strong>Our Mission:</strong> To provide high-quality, practical tech education accessible to everyone in Cameroon.</p>
+
+        <p><strong>Our Vision:</strong> To create a future where every Cameroonian can build websites, apps, AI systems, and robotics projects.</p>
+
+        <p><strong>Why CamEdu exists:</strong> To close the technology skills gap and inspire young Cameroonians to innovate and create in the tech space.</p>
+    </div>
+
+</body>
+</html>
+
+CamEdu @2026

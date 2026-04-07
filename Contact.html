@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - CamEdu Tech Hub</title>
+<style>
+/* General Styles */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, green 33%, red 33%, red 66%, yellow 66%);
+    color: #333;
+}
+a { text-decoration: none; color: inherit; }
+
+/* Navigation */
+nav {
+    background: rgba(255,255,255,0.95);
+    display: flex;
+    justify-content: center;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+nav li a {
+    font-weight: bold;
+    padding: 5px 10px;
+    transition: 0.3s;
+}
+nav li a:hover {
+    background: green;
+    color: white;
+    border-radius: 5px;
+}
+
+/* Contact Section */
+.contact-container {
+    background: rgba(255,255,255,0.9);
+    margin: 30px auto;
+    padding: 40px 20px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    text-align: center;
+}
+.logo img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #000;
+    margin-bottom: 20px;
+}
+h1 { margin-bottom: 15px; }
+p { font-size: 18px; line-height: 1.6; margin-bottom: 25px; }
+
+/* Contact Details */
+.contact-details {
+    text-align: left;
+    margin: 0 auto;
+    max-width: 400px;
+}
+.contact-details p {
+    background: #f0f0f0;
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.contact-details p:hover {
+    background: green;
+    color: white;
+}
+
+/* Responsive */
+@media screen and (max-width: 600px){
+    .logo img { width: 80px; height: 80px; }
+    h1 { font-size: 26px; }
+    p { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation Menu -->
+<nav>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="portfolio.html">Student Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Contact Section -->
+<div class="contact-container">
+    <div class="logo">
+        <img src="logo.png" alt="CamEdu Tech Hub Logo">
+    </div>
+    <h1>Contact Us</h1>
+    <p>
+        <strong>Important Message:</strong><br>
+        Thank you for your interest in CamEdu Tech Hub! To join our training programs, ask questions, or get more information, please contact us using the details below. Our team is ready to assist you!
+    </p>
+
+    <div class="contact-details">
+        <p>WhatsApp: <a href="https://wa.me/237654760351" target="_blank">+237 654 760 351</a></p>
+        <p>Facebook Page: <a href="https://www.facebook.com/CamEduTechHub" target="_blank">CamEdu Tech Hub</a></p>
+    </div>
+</div>
+
+</body>
+</html>

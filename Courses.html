@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Courses / Training - CamEdu Tech Hub</title>
+<style>
+/* General Styles */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, green 33%, red 33%, red 66%, yellow 66%);
+    color: #333;
+}
+a { text-decoration: none; color: inherit; }
+
+/* Navigation */
+nav {
+    background: rgba(255,255,255,0.95);
+    display: flex;
+    justify-content: center;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+nav li a {
+    font-weight: bold;
+    padding: 5px 10px;
+    transition: 0.3s;
+}
+nav li a:hover {
+    background: green;
+    color: white;
+    border-radius: 5px;
+}
+
+/* Courses Section */
+.courses-container {
+    background: rgba(255,255,255,0.9);
+    margin: 30px auto;
+    padding: 30px 20px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 900px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    text-align: center;
+}
+.logo img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #000;
+    margin-bottom: 20px;
+}
+h1 { margin-bottom: 15px; }
+h2 { color: #444; margin-bottom: 25px; }
+
+/* Course List */
+.course-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+}
+.course-list li {
+    background: #f0f0f0;
+    padding: 15px 10px;
+    border-radius: 15px;
+    font-weight: bold;
+    box-shadow: 0 3px 7px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    cursor: pointer;
+}
+.course-list li:hover {
+    background: green;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* Modal Form */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 200;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+}
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+}
+.modal-content h3 { margin-bottom: 15px; }
+.modal-content input {
+    width: 80%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+.modal-content button {
+    padding: 12px 25px;
+    background: green;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.modal-content button:hover { background: red; }
+
+/* Close Button */
+.close-btn {
+    position: absolute;
+    top: 10px; right: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Responsive */
+@media screen and (max-width: 600px){
+    .logo img { width: 80px; height: 80px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 18px; }
+    .course-list li { font-size: 16px; padding: 12px 8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation Menu -->
+<nav>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="Student Projects.html">Student Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Courses Section -->
+<div class="courses-container">
+    <div class="logo">
+        <img src="logo.png" alt="CamEdu Tech Hub Logo">
+    </div>
+    <h1>Courses / Training</h1>
+    <h2>Click a course to register</h2>
+
+    <ul class="course-list">
+        <li onclick="openModal('HTML & CSS Basics')">HTML & CSS Basics</li>
+        <li onclick="openModal('JavaScript Fundamentals')">JavaScript Fundamentals</li>
+        <li onclick="openModal('App Development')">App Development</li>
+        <li onclick="openModal('AI & Robotics Fundamentals')">AI & Robotics Fundamentals</li>
+        <li onclick="openModal('Data Science & Analytics')">Data Science & Analytics</li>
+        <li onclick="openModal('Cybersecurity Essentials')">Cybersecurity Essentials</li>
+        <li onclick="openModal('Cloud Computing')">Cloud Computing</li>
+        <li onclick="openModal('Internet of Things (IoT)')">Internet of Things (IoT)</li>
+        <li onclick="openModal('Game Development')">Game Development</li>
+        <li onclick="openModal('Tech Entrepreneurship')">Tech Entrepreneurship</li>
+    </ul>
+</div>
+
+<!-- Modal Registration Form -->
+<div class="modal" id="registrationModal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h3 id="courseTitle">Register</h3>
+        <input type="text" id="userName" placeholder="Your Name" required><br>
+        <input type="email" id="userEmail" placeholder="Your Email" required><br>
+        <button onclick="submitForm()">Submit</button>
+        <p id="confirmationMsg" style="margin-top:15px;color:green;font-weight:bold;"></p>
+        <p id="whatsappMsg" style="margin-top:10px;"></p>
+    </div>
+</div>
+
+<script>
+// Open modal and show selected course
+function openModal(course){
+    document.getElementById('courseTitle').innerText = "Register for " + course;
+    document.getElementById('userName').value = '';
+    document.getElementById('userEmail').value = '';
+    document.getElementById('confirmationMsg').innerText = '';
+    document.getElementById('whatsappMsg').innerHTML = '';
+    document.getElementById('registrationModal').style.display = 'flex';
+}
+
+// Close modal
+function closeModal(){
+    document.getElementById('registrationModal').style.display = 'none';
+}
+
+// Handle form submission
+function submitForm(){
+    const name = document.getElementById('userName').value.trim();
+    const email = document.getElementById('userEmail').value.trim();
+    if(name === '' || email === ''){
+        alert("Please fill in all fields");
+        return;
+    }
+    const confNum = 'C' + Math.floor(Math.random() * 1000000);
+    document.getElementById('confirmationMsg').innerText = "Registration Successful! Your confirmation number: " + confNum;
+    document.getElementById('whatsappMsg').innerHTML = `Please contact the CEO via WhatsApp: <a href="https://wa.me/237654760351" target="_blank">+237654760351</a>`;
+}
+</script>
+
+</body>
+</html>
